@@ -1,0 +1,33 @@
+/* Centre the canvas on a dark page. */
+html, body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  background: #0a0f1a;
+  font-family: system-ui, sans-serif;
+}
+
+/* touch-action:none keeps the page from scrolling/zooming while you play (§3).
+   image-rendering:pixelated keeps pixel art crisp when scaled (§2). */
+#game {
+  touch-action: none;
+  image-rendering: pixelated;
+  display: block;
+  background: #0e1726;
+  outline: none;
+}
+#game:focus-visible {
+  outline: 2px solid #5b8cff; /* visible keyboard focus (§8) */
+}
+
+/* prefers-reduced-motion: reduce — anchor for motion-gated styling (§8).
+   Add transition/animation overrides here when the game introduces motion;
+   the loop itself also reads this preference to gate screen-shake/particles. */
+@media (prefers-reduced-motion: reduce) {
+  /* no-op anchor: nothing animated in the bare starter */
+}
