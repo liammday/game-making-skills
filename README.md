@@ -77,7 +77,9 @@ cd examples/01-slingshot && bash serve.sh
 
 Then open the printed `http://localhost:<port>` URL.
 
-<!-- TODO (Phase 6): add examples/01-slingshot screenshot here -->
+![Bramble's Slingshot — the worked example built by composing these skills](hero.svg)
+
+<sub>Illustration of `examples/01-slingshot`, verified running via the headless smoke-test (zero console errors, DPR-correct canvas, persistent high score). Run it locally with the command above to play the real thing.</sub>
 
 ## Zero-build philosophy
 

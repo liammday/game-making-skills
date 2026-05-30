@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Bramble's Slingshot — the worked example in game-making-skills">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a2c"/>
+      <stop offset="1" stop-color="#0a1019"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13203a"/>
+      <stop offset="1" stop-color="#0e1726"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2a463"/>
+      <stop offset="1" stop-color="#b9863f"/>
+    </linearGradient>
+    <clipPath id="screen"><rect x="72" y="56" width="344" height="368" rx="18"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="480" fill="url(#bg)"/>
+
+  <!-- game viewport -->
+  <rect x="72" y="56" width="344" height="368" rx="18" fill="url(#sky)" stroke="#2a3b57" stroke-width="2"/>
+  <g clip-path="url(#screen)">
+    <rect x="72" y="372" width="344" height="52" fill="#2f4a37"/>
+    <rect x="72" y="372" width="344" height="5" fill="#3c5b46"/>
+    <path d="M150 300 Q 250 206 330 330" fill="none" stroke="#7f8aa3" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.7"/>
+    <rect x="138" y="300" width="9" height="74" rx="3" fill="#9b6630"/>
+    <rect x="158" y="300" width="9" height="74" rx="3" fill="#9b6630"/>
+    <circle cx="152" cy="300" r="16" fill="#e9655e" stroke="#b8463f" stroke-width="3"/>
+    <g stroke="#8a6326" stroke-width="2">
+      <rect x="318" y="338" width="40" height="34" fill="url(#wood)"/>
+      <rect x="318" y="304" width="40" height="34" fill="url(#wood)"/>
+      <rect x="318" y="270" width="40" height="34" fill="url(#wood)"/>
+      <rect x="318" y="236" width="40" height="34" fill="url(#wood)"/>
+    </g>
+  </g>
+
+  <!-- copy -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="470" y="150" fill="#f5f3ec" font-size="56" font-weight="800">Bramble&apos;s Slingshot</text>
+    <text x="472" y="194" fill="#9fb0c4" font-size="23">the worked example in <tspan fill="#ffd166" font-weight="600">game-making-skills</tspan></text>
+    <g fill="#cdd8e6" font-size="22">
+      <text x="472" y="258">&#9656;  Zero-build — vanilla Canvas 2D + matter.js</text>
+      <text x="472" y="296">&#9656;  Drag to aim, launch, topple the stack</text>
+      <text x="472" y="334">&#9656;  Plays in any browser — no install, no backend</text>
+    </g>
+    <rect x="472" y="368" width="452" height="40" rx="8" fill="#0c1422" stroke="#2a3b57"/>
+    <text x="488" y="394" fill="#7fd1a8" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">cd examples/01-slingshot &amp;&amp; bash serve.sh</text>
+  </g>
+</svg>
