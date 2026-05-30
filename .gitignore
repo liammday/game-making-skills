@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+node_modules/
+.vscode/
+.idea/
+# game save scratch / local previews
+*.local.json
+
+# Local Claude Code preview/launch config (machine-specific absolute paths)
+.claude/
