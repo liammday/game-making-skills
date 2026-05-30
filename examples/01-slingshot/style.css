@@ -1,0 +1,73 @@
+/* Centre the game on a dark page. */
+html, body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  background: #0a0f1a;
+  font-family: system-ui, sans-serif;
+  color: #e8eef7;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* touch-action:none keeps the page from scrolling/zooming while you play (§3).
+   This game draws smooth vector bodies (not pixel art), so leave image-rendering
+   on auto — `pixelated` would jag the anti-aliased shapes. Use `pixelated` only
+   for crisp sprite/pixel-art scaling (canvas-2d §2). */
+#game {
+  touch-action: none;
+  image-rendering: auto;
+  display: block;
+  background: #0e1726;
+  border-radius: 8px;
+  outline: none;
+}
+#game:focus-visible {
+  outline: 3px solid #5b8cff; /* visible keyboard focus (§8) */
+  outline-offset: 2px;
+}
+
+.hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 480px;
+  max-width: 100%;
+}
+#action {
+  font: 16px system-ui, sans-serif;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #5b8cff;
+  color: #0a0f1a;
+  cursor: pointer;
+}
+#action:focus-visible {
+  outline: 3px solid #e8c07d;
+  outline-offset: 2px;
+}
+#score {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  min-height: 1.4em;
+  color: #c7d2e3;
+}
+
+/* prefers-reduced-motion: reduce — anchor for motion-gated styling (§8).
+   The game loop also reads this preference to gate screen-shake (game-juice). */
+@media (prefers-reduced-motion: reduce) {
+  #action { transition: none; }
+}

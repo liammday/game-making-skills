@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Bramble’s Slingshot</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Pinned CDN globals (best-practices: pin major versions). Loaded BEFORE the
+       module so Matter / Howl / Howler / TWEEN are defined when game.mjs runs. -->
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tweenjs/tween.js@23.1.3/dist/tween.umd.js"></script>
+</head>
+<body>
+  <main>
+    <canvas id="game" tabindex="0" aria-label="Slingshot game canvas"></canvas>
+    <div class="hud">
+      <button id="action" type="button">Start</button>
+      <!-- aria-live region: announces score / shots / game-over to screen
+           readers without needing the canvas to be read (game-juice a11y §8). -->
+      <p id="score" aria-live="polite" role="status">Bramble’s Slingshot — press Start to play.</p>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
