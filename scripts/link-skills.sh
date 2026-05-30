@@ -32,3 +32,14 @@ for dir in "$SRC"/*/; do
   ln -sfn "${dir%/}" "$target"
   echo "linked $name -> ${dir%/}"
 done
+
+# Record the toolkit location so skills can resolve $TOOLKIT/templates and
+# $TOOLKIT/references from any working directory (a game's own repo).
+POINTER="${XDG_CONFIG_HOME:-$HOME/.config}/game-making-skills/home"
+if [ "$MODE" = "unlink" ]; then
+  rm -f "$POINTER"; echo "removed toolkit pointer ($POINTER)"
+else
+  mkdir -p "$(dirname "$POINTER")"
+  printf '%s\n' "$REPO_DIR" > "$POINTER"
+  echo "recorded toolkit home -> $REPO_DIR  ($POINTER)"
+fi

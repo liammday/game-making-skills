@@ -32,6 +32,21 @@ from a blank folder (the template already encodes the loop, DPR canvas, and the
 `window.__gameReady` probe), and never claim the game works without a headless
 load.
 
+**The toolkit is global; the game is its own repo.** You are almost always
+running in the user's *game* repo (the current working directory), not in the
+game-making-skills toolkit. Resolve the toolkit root once, up front, so you can
+find the template and references from anywhere:
+
+```bash
+TOOLKIT="$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/game-making-skills/home" 2>/dev/null)"
+[ -z "$TOOLKIT" ] && TOOLKIT="$(cd "$(dirname "$(readlink ~/.claude/skills/browser-game)")/.." && pwd)"
+```
+
+`$TOOLKIT` is where `templates/` and `references/` live. The **game** is built
+in the current working directory — never inside `$TOOLKIT`. The built game is
+fully standalone (zero-build, CDN-loaded) and needs nothing from the toolkit to
+run or be shared.
+
 The orchestration flow, top to bottom:
 
 1. **Get the brief.** If the user already has a `BRIEF.md`, read it. If they
@@ -39,12 +54,14 @@ The orchestration flow, top to bottom:
    `game-design` first** to produce one. The brief carries the `guidance_level`
    and the `kept`/`cut` scope decisions that drive everything below. Do not
    guess these.
-2. **Scaffold from the template.** Copy `templates/zero-build-starter` to the
-   game's project folder — `examples/<slug>/` for a repo example, or
-   `games/<slug>/` for a user's own game (`<slug>` is a short kebab-case name
-   from the title). Use `cp -R`; do not hand-write the skeleton. The copy
-   already runs: a DPR-correct canvas, the fixed-step accumulator loop, a
-   seeded PRNG, visibility-pause, and `window.__gameReady = true`.
+2. **Scaffold from the template into the current repo.** Copy the *contents* of
+   `$TOOLKIT/templates/zero-build-starter` into the **working directory** (the
+   game's own repo): `cp -R "$TOOLKIT/templates/zero-build-starter/." .`. If the
+   cwd already holds an app, scaffold into a clearly-named subfolder instead. Use
+   `cp -R`; do not hand-write the skeleton. The copy already runs: a DPR-correct
+   canvas, the fixed-step accumulator loop, a seeded PRNG, visibility-pause, and
+   `window.__gameReady = true`. (Only when you are developing a *bundled example
+   inside the toolkit itself* do you scaffold into `$TOOLKIT/examples/<slug>/`.)
 3. **Select capability skills from the brief's mechanics.** Read
    `core_mechanic`, `controls`, and `feel`, then pick from the mapping table
    below. The loop, canvas, input, state-save, and juice skills apply to almost
@@ -160,6 +177,9 @@ skills, hold the line:
   the repo. The zero-build rules are non-negotiable.
 
 ## See also
+
+> Paths below resolve under `$TOOLKIT` (see "Resolve the toolkit" above) — e.g.
+> `$TOOLKIT/references/best-practices.md`, `$TOOLKIT/templates/zero-build-starter`.
 
 - `references/best-practices.md` §10 (Iteration workflow) — serve over a local
   server not `file://`, screenshot + console after every change, and make the

@@ -55,6 +55,27 @@ template, and a verified example game. Read this before doing any work here.
 | `game-verify` | Local server + headless browser: zero console errors, non-blank canvas, `window.__gameReady === true`. |
 | `game-ship` | Ship correctly (server vs `file://`); deploy to GitHub Pages / Netlify drop / itch.io; pull Kenney CC0 assets. |
 
+## The toolkit is global; games are their own repos
+
+These skills install once (symlinked into `~/.claude/skills`) and are used from
+**any** repo. Each game you build lives in **its own repo** (the working
+directory), *not* inside this toolkit.
+
+- A skill running in a game repo resolves this toolkit's location from the
+  pointer `link-skills.sh` writes, with a `readlink` fallback:
+
+  ```bash
+  TOOLKIT="$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/game-making-skills/home" 2>/dev/null)"
+  [ -z "$TOOLKIT" ] && TOOLKIT="$(cd "$(dirname "$(readlink ~/.claude/skills/browser-game)")/.." && pwd)"
+  ```
+
+- `browser-game` reads `$TOOLKIT/templates/zero-build-starter` and
+  `$TOOLKIT/references/…`, but **scaffolds the game into the current repo**.
+- Built games are fully standalone (zero-build, CDN-loaded) — they need nothing
+  from the toolkit to run, play, or share.
+- The `examples/` in this toolkit are bundled demos built *inside* it; your own
+  games live in their own repos.
+
 ## How to run things
 
 - **Lint the skills:** `bash scripts/lint-skills.sh` — validates every

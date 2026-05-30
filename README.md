@@ -19,14 +19,21 @@ an experienced maker who wants a slingshot physics game wired up in minutes.
    bash scripts/link-skills.sh
    ```
 
-2. **Ask Claude to make a game.** In Claude Code, just say:
+   This is a **one-time, global install** — the skills become available in
+   **every** Claude Code session, in any repo, and `link-skills.sh` records the
+   toolkit's location so the skills can find their template and references from
+   anywhere.
+
+2. **Open a repo for your game and ask Claude to make it.** A fresh, empty folder
+   is ideal — *the game becomes its own project*, separate from this toolkit.
+   From that folder, in Claude Code, just say:
 
    > make a browser game like Angry Birds
 
    Claude routes through `game-design` (which asks a few questions at the right
-   level for you and writes a `BRIEF.md`), then `browser-game` scaffolds from
-   the zero-build template, composes the capability skills, verifies the game in
-   a headless browser, and offers to ship it.
+   level for you and writes a `BRIEF.md`), then `browser-game` scaffolds the
+   zero-build template **into your game's repo**, composes the capability skills,
+   verifies the game in a headless browser, and offers to ship it.
 
    You can set the tone explicitly — *"talk to me like a developer"* or *"this
    is for my 6-year-old"* — and every skill adapts.
