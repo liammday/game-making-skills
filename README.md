@@ -110,3 +110,9 @@ parent) run a game with one command and no setup.
 MIT — see [`LICENSE`](LICENSE). Attribution to the MIT projects and
 documentation sources we learned from is in [`CREDITS.md`](CREDITS.md). No
 GPL/AGPL code is copied.
+
+<!-- wiki-migrate:documentation-pointer -->
+## Documentation
+
+Narrative and process docs live in the [wiki](https://github.com/liammday/game-making-skills/wiki), not in this repo tree. New runbooks, design notes, and retrospectives belong there, not in docs/, comms/, or notes/ here.
+<!-- /wiki-migrate:documentation-pointer -->
