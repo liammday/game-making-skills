@@ -95,3 +95,9 @@ Skills are plain directories of Markdown and static web files — there is no
 build, no manifest, and no project file to edit. To add a file, just create it
 on disk inside the skill's directory. See `CONTRIBUTING.md` for the SKILL.md
 template and the lint contract.
+
+<!-- wiki-migrate:documentation-pointer -->
+## Documentation
+
+Narrative and process docs live in the [wiki](https://github.com/liammday/game-making-skills/wiki), not in this repo tree. New runbooks, design notes, and retrospectives belong there, not in docs/, comms/, or notes/ here.
+<!-- /wiki-migrate:documentation-pointer -->
